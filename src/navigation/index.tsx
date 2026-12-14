@@ -106,8 +106,6 @@ const styles = StyleSheet.create({
   tabBar: {
     backgroundColor: colors.surface,
     borderTopColor: colors.border,
-    height: 58,
-    paddingBottom: 6,
     paddingTop: 6,
   },
   tabLabel: {

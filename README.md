@@ -106,12 +106,32 @@ npm test             # Jest
 
 - Android SDK: `C:\Users\wasin\AppData\Local\Android\Sdk`;
   `android/local.properties` already points Gradle at it.
-- Only platform `android-34` is installed — RN 0.89 needs `android-36`:
-  `"%LOCALAPPDATA%\Android\Sdk\cmdline-tools\latest\bin\sdkmanager.bat" "platforms;android-36" "build-tools;36.0.0"`
+- Installed for this project: platform **36**, build-tools **36.0.0**,
+  NDK **28.2.13676358**, CMake **3.22.1**, plus an AVD named `TrashTest`
+  (Android 15, `google_apis_playstore`, x86_64).
+- RN 0.89's template asks for compileSdk 37, which is only in the canary SDK
+  channel; the project is pinned to **36** instead (`android/build.gradle`).
+  `kspVersion = "2.3.15"` is pinned there too because AsyncStorage's KSP table
+  does not know Kotlin 2.3.21.
 - `adb` is not on `PATH`; use
   `%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe`.
 - PowerShell blocks `npm.ps1` / `npx.ps1`; use `cmd /c "npm …"` or `npm.cmd`.
-- JDK 21 is installed; JDK 17 is the safer choice for React Native tooling.
+- JDK 21 is installed and works with Gradle 9.4.1.
+
+### Build and run on the emulator
+
+```powershell
+$sdk = "$env:LOCALAPPDATA\Android\Sdk"
+& "$sdk\emulator\emulator.exe" -avd TrashTest -no-boot-anim      # terminal A
+cmd /c "npm start"                                               # terminal B
+
+cd android
+cmd /c "set ANDROID_HOME=$sdk&& gradlew.bat installDebug"         # terminal C
+```
+
+First build takes ~9 minutes (Gradle + NDK + CMake); later builds are much
+faster. If the app shows "Unable to load script", run
+`adb reverse tcp:8081 tcp:8081` and relaunch it.
 
 ## Repositories
 

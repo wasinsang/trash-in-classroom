@@ -106,16 +106,30 @@ test when no device is available.
 
 - **PowerShell execution policy blocks `npm.ps1`/`npx.ps1`.** Use
   `cmd /c "npm …"` or `npm.cmd`/`npx.cmd`.
-- Android SDK has only `android-34`; RN 0.89 needs `android-36`; `adb` not on
-  PATH; `ANDROID_HOME` unset (Gradle works via `android/local.properties`).
-- `android:usesCleartextTraffic` placeholder is provided by the RN Gradle
-  plugin (debug only) — needed for plain-HTTP mock API.
-- `POST_NOTIFICATIONS` is declared in `AndroidManifest.xml`; Notifee asks at
-  runtime. iOS needs `NSPhotoLibraryUsageDescription` for the picker.
+- Android toolchain is installed: platform 36, build-tools 36.0.0, NDK
+  28.2.13676358, CMake 3.22.1, AVD `TrashTest` (Android 15). RN 0.89's
+  template asks for SDK 37 (canary only), so `android/build.gradle` pins
+  compile/target SDK and build-tools to 36, and pins `kspVersion = "2.3.15"`
+  for AsyncStorage under Kotlin 2.3.21.
+- Debug builds set `usesCleartextTraffic=true` via a manifest placeholder in
+  `android/app/build.gradle` so the app can call the plain-HTTP mock API.
+- `POST_NOTIFICATIONS` is declared in `AndroidManifest.xml`; Notifee posts
+  through the `trash-alerts` channel. Verified on the emulator: alerts appear
+  in the shade (Android auto-groups them when several arrive at once).
+- iOS needs `NSPhotoLibraryUsageDescription` for the picker (added).
 - Notifications are only delivered while the app process is alive (local
   notifications triggered by polling), not true push.
+- `tabBarStyle` must not hard-code `height`; leave it to React Navigation so
+  the bar clears the gesture inset.
 - `tabBarIcon` needs the `react/no-unstable-nested-components` disable comment
   — it is a navigation render prop, not a component definition.
+
+## Verified on emulator (Android 15)
+
+Login (demo admin) → dashboard with 6 bins/PIC/location → alerts inbox →
+device notifications at 85 % → bin detail → account screen. `installDebug`
+builds in ~9 min from clean, ~1 min incremental. If the app shows "Unable to
+load script", run `adb reverse tcp:8081 tcp:8081` then relaunch.
 
 ## Current status
 

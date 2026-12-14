@@ -1,11 +1,13 @@
 buildscript {
     ext {
-        buildToolsVersion = "37.0.0"
+        buildToolsVersion = "36.0.0"
         minSdkVersion = 24
-        compileSdkVersion = 37
-        targetSdkVersion = 37
+        compileSdkVersion = 36
+        targetSdkVersion = 36
         ndkVersion = "28.2.13676358"
         kotlinVersion = "2.3.21"
+        // AsyncStorage's KSP mapping table does not know Kotlin 2.3.21 yet.
+        kspVersion = "2.3.15"
     }
     repositories {
         google()

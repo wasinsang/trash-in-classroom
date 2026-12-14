@@ -126,7 +126,7 @@ export function TrashDetailScreen({ route, navigation }: Props) {
             <Text style={styles.picName}>{bin.pic?.name ?? 'No PIC assigned'}</Text>
             {bin.pic ? (
               <>
-                <Text style={styles.picMeta}>{bin.pic.role}</Text>
+                <Text style={[styles.picMeta, styles.picRole]}>{bin.pic.role}</Text>
                 {bin.pic.email ? (
                   <Text style={styles.picMeta}>{bin.pic.email}</Text>
                 ) : null}
@@ -255,6 +255,8 @@ const styles = StyleSheet.create({
     color: colors.textMuted,
     fontSize: 12,
     marginTop: 2,
+  },
+  picRole: {
     textTransform: 'capitalize',
   },
   footnote: {
