@@ -13,7 +13,8 @@ rooms clean and see progress over time.
 - Repository: https://github.com/wasinsang/trash-in-classroom (public)
 - Local path: `E:\openbotsetup`
 - Remote: `origin` → the URL above; default branch `main`
-- Owner: `wasinsang` (GitHub CLI authenticated as `wasinTU`)
+- Owner: `wasinsang` (GitHub CLI active account: `wasinsang`; `wasinTU` also
+  logged in but has read-only access)
 
 ## Current state
 
