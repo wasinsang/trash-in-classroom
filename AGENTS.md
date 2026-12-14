@@ -126,10 +126,27 @@ test when no device is available.
 
 ## Verified on emulator (Android 15)
 
-Login (demo admin) → dashboard with 6 bins/PIC/location → alerts inbox →
-device notifications at 85 % → bin detail → account screen. `installDebug`
-builds in ~9 min from clean, ~1 min incremental. If the app shows "Unable to
-load script", run `adb reverse tcp:8081 tcp:8081` then relaunch.
+Full walkthrough, all confirmed by screenshot on `TrashTest`:
+
+1. Login (demo admin) → dashboard with 6 bins/PIC/location.
+2. Alerts inbox → device notifications at 85 % in the Android shade.
+3. Bin detail → "Mark as emptied" flow.
+4. Account → profile details edit.
+5. Account → avatar tap → Android photo picker → `POST /api/me/avatar` →
+   new picture rendered + "Profile picture updated".
+6. Sign out → login as `teacher` → **"Admin access only"** gate; the same
+   token gets `403` from `/api/trash/dashboard` and `/api/simulate/tick`.
+
+`installDebug` builds in ~9 min from clean, ~1 min incremental. If the app
+shows "Unable to load script", run `adb reverse tcp:8081 tcp:8081` then
+relaunch.
+
+### Shutting everything down
+
+```powershell
+& "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" emu kill   # emulator
+# Ctrl-C the Metro terminal and the mock-API terminal
+```
 
 ## Current status
 
